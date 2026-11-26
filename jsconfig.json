@@ -1,0 +1,9 @@
+{
+	"compilerOptions": {
+		"checkJs": true, // Включает проверку JS-файлов на ошибки
+		"jsx": "react-native", // Говорит, что у нас React Native (чтобы понимал JSX-теги)
+		"allowJs": true,
+		"noEmit": true
+	},
+	"include": ["**/*"]
+}
