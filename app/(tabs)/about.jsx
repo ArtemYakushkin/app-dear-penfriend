@@ -1,25 +1,27 @@
-import { StyleSheet, Text } from "react-native";
-import ScreenWrapper from "../../components/ScreenWrapper";
+import { ScrollView } from 'react-native';
+import AboutProjectVideo from '../../components/AboutProjectVideo';
+import AboutSlider from '../../components/AboutSlider';
+import Footer from '../../components/Footer';
+import HowItWorks from '../../components/HowItWorks';
+import LetterSection from '../../components/LetterSection';
+import ScreenWrapper from '../../components/ScreenWrapper';
+import ShareBlock from '../../components/ShareBlock';
+import Team from '../../components/team/Team';
 
 const About = () => {
-  return (
-    <ScreenWrapper>
-      <Text style={styles.text}>About</Text>
-    </ScreenWrapper>
-  );
+	return (
+		<ScreenWrapper paddingHorizontal={0}>
+			<ScrollView showsVerticalScrollIndicator={false}>
+				<AboutSlider />
+				<HowItWorks />
+				<AboutProjectVideo />
+				<Team />
+				<LetterSection />
+				<ShareBlock />
+				<Footer />
+			</ScrollView>
+		</ScreenWrapper>
+	);
 };
 
 export default About;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#020617",
-  },
-  text: {
-    color: "#fff",
-    fontSize: 18,
-  },
-});

@@ -3,7 +3,7 @@ import { useTheme } from '../context/ThemeContext';
 
 const { height } = Dimensions.get('window');
 
-const ScreenWrapper = ({ style = {}, children }) => {
+const ScreenWrapper = ({ style = {}, children, paddingHorizontal = 10 }) => {
 	const { isDark } = useTheme();
 
 	const paddingTop = Platform.OS === 'ios' ? height * 0.06 : 50;
@@ -12,7 +12,7 @@ const ScreenWrapper = ({ style = {}, children }) => {
 	const darkBG = require('../assets/images/background/background-dark.png');
 
 	return (
-		<View style={{ paddingTop, flex: 1, paddingHorizontal: 10 }}>
+		<View style={{ paddingTop, flex: 1, paddingHorizontal }}>
 			<Image source={isDark ? darkBG : lightBG} style={StyleSheet.absoluteFill} />
 			<StatusBar barStyle="light-content" translucent={true} backgroundColor="transparent" />
 			<View style={[{ flex: 1 }, style]}>{children}</View>

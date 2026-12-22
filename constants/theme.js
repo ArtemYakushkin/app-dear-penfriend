@@ -1,5 +1,6 @@
 export const darkColors = {
 	accent: '#2f7bf6',
+	blue: '#094ebe',
 	white: '#ffffff',
 	accentChange: '#ffffff',
 	yellow: '#ffd90f',
@@ -17,10 +18,15 @@ export const darkColors = {
 	bgPost: 'rgba(66, 66, 66, 0.1)',
 	bgPollQuiz: '#eff2f91a',
 	bgFormOptions: '#adacac1a',
+	bgMode: '#094ebe80',
+	bgSection: '#ffffff06',
+	bgHowSection: '#fbfbfb5e',
+	bgWhite: '#4242421a',
 };
 
 export const lightColors = {
 	accent: '#2f7bf6',
+	blue: '#094ebe',
 	white: '#ffffff',
 	accentChange: '#2f7bf6',
 	yellow: '#ffd90f',
@@ -38,6 +44,10 @@ export const lightColors = {
 	bgPost: '#ffffff',
 	bgPollQuiz: '#eff2f94d',
 	bgFormOptions: '#adacac1a',
+	bgMode: '#bcd8ff',
+	bgSection: '#eff2f9',
+	bgHowSection: '#fbfbfb',
+	bgWhite: '#ffffff',
 };
 
 // Для обратной совместимости по умолчанию берем темную

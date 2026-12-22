@@ -24,7 +24,7 @@ const CommentList = ({ postId }) => {
 	}
 
 	return (
-		<View style={{ gap: 20 }}>
+		<View style={{ gap: 20, paddingBottom: 30 }}>
 			{comments.map((comment) => (
 				<CommentItem key={comment.id} comment={comment} postId={postId} />
 			))}

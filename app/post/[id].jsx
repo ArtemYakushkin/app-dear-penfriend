@@ -11,6 +11,7 @@ import Header from '../../components/Header';
 import { MyIcon } from '../../components/Icons';
 import MediaCarousel from '../../components/MediaCarousel';
 import Poll from '../../components/Poll';
+import PopularPosts from '../../components/PopularPosts';
 import Quiz from '../../components/Quiz';
 import ScreenWrapper from '../../components/ScreenWrapper';
 import Typo from '../../components/Typo';
@@ -48,6 +49,7 @@ const PostDetails = () => {
 	};
 	const savePost = usePostsStore((s) => s.savePost);
 	const isSaved = usePostsStore((s) => s.savedMap[post.id]);
+	const isAuthor = Boolean(user?.uid && post?.author?.uid && user.uid === post.author.uid);
 
 	const handleEditPost = () => {
 		if (!id) return;
@@ -58,192 +60,202 @@ const PostDetails = () => {
 	};
 
 	return (
-		<ScreenWrapper>
-			<Header leftIcon={<ButtonBack />} rightIcon={<ButtonEditPost onPress={handleEditPost} />} />
+		<ScreenWrapper paddingHorizontal={0}>
+			<View style={{ paddingHorizontal: 10 }}>
+				<Header
+					leftIcon={<ButtonBack />}
+					rightIcon={isAuthor ? <ButtonEditPost onPress={handleEditPost} /> : null}
+				/>
+			</View>
 
-			<ScrollView showsVerticalScrollIndicator={false} style={{ marginBottom: 60 }}>
-				{/* Author */}
-				<TouchableOpacity
-					onPress={() => router.push(`/author/${post.author.uid}`)}
-					activeOpacity={0.8}
-					style={{
-						marginBottom: 20,
-						marginTop: 20,
-						flexDirection: 'row',
-						alignItems: 'center',
-						gap: 20,
-					}}
-				>
-					{author?.avatar ? (
-						<Image
-							source={{ uri: author?.avatar }}
-							style={{
-								width: 48,
-								height: 48,
-								borderRadius: 50,
-							}}
-						/>
-					) : (
-						<View
-							style={{
-								width: 48,
-								height: 48,
-								borderRadius: 50,
-								alignItems: 'center',
-								justifyContent: 'center',
-								backgroundColor: colors.accent,
-							}}
-						>
-							<Typo size={32} weight="Bold" color={colors.white}>
-								{author?.nickname ? author?.nickname.charAt(0).toUpperCase() : 'U'}
-							</Typo>
-						</View>
-					)}
-					<View>
-						<Typo size={18} color={colors.blackChange}>
-							{author?.nickname || 'Unknown Author'}
-						</Typo>
-						<Typo size={12} color={colors.grey}>
-							{new Date(post.createdAt).toLocaleDateString()}
-						</Typo>
-					</View>
-				</TouchableOpacity>
-
-				{/* Title */}
-				<Typo size={26} weight="Bold" color={colors.blackChange} style={{ marginBottom: 20 }}>
-					{post.title}
-				</Typo>
-
-				{/* Media */}
-				<View
-					style={{
-						width: '100%',
-						height: MEDIA_HEIGHT,
-						overflow: 'hidden',
-						marginBottom: 20,
-						justifyContent: 'center',
-						alignItems: 'center',
-					}}
-				>
-					{mediaList.length > 1 ? (
-						<MediaCarousel media={mediaList} />
-					) : isSingleVideo ? (
-						<VideoView
-							player={player}
-							style={{ width: SCREEN_WIDTH, height: '100%' }}
-							nativeControls={true}
-						/>
-					) : singleMedia ? (
-						<Image
-							source={{ uri: singleMedia }}
-							style={{ width: SCREEN_WIDTH, height: '100%' }}
-							resizeMode="contain"
-						/>
-					) : null}
-				</View>
-
-				{/* Description */}
-				<Markdown
-					style={{
-						body: {
-							color: colors.blackChange,
-							fontSize: 20,
-							lineHeight: 20,
-						},
-						paragraph: {
-							marginTop: 0,
+			<ScrollView showsVerticalScrollIndicator={false}>
+				<View style={{ paddingHorizontal: 10 }}>
+					{/* Author */}
+					<TouchableOpacity
+						onPress={() => router.push(`/author/${post.author.uid}`)}
+						activeOpacity={0.8}
+						style={{
 							marginBottom: 20,
-						},
-					}}
-				>
-					{post.text}
-				</Markdown>
-
-				{/* Poll or quiz */}
-				{post.quiz && post.quiz.question && post.quiz.answers && (
-					<Quiz quizData={post.quiz} user={user} postId={post.id} />
-				)}
-				{post.poll && <Poll pollData={post.poll} postId={post.id} user={user} />}
-
-				{/* Line */}
-				<View style={{ width: '100%', height: 1, backgroundColor: colors.grey, marginBottom: 20 }} />
-
-				{/* Footer */}
-				<View
-					style={{
-						flexDirection: 'row',
-						alignItems: 'center',
-						justifyContent: 'space-between',
-						marginBottom: 30,
-					}}
-				>
-					<View style={{ flexDirection: 'row', gap: 5 }}>
-						<Pressable
-							onPress={() => handleLike(post.id, () => setIsModalVisible(true))}
-							style={{
-								flexDirection: 'row',
-								alignItems: 'center',
-								gap: 6,
-								paddingVertical: 6,
-								paddingHorizontal: 8,
-								borderRadius: 5,
-								backgroundColor: colors.bgInput,
-							}}
-						>
-							{liked ? (
-								<MyIcon name="heart-full" size={24} color={colors.red} />
-							) : (
-								<MyIcon name="heart" size={24} color={colors.blackChange} />
-							)}
-							<Typo size={16} color={colors.blackChange}>
-								{likesCount}
+							marginTop: 20,
+							flexDirection: 'row',
+							alignItems: 'center',
+							gap: 20,
+						}}
+					>
+						{author?.avatar ? (
+							<Image
+								source={{ uri: author?.avatar }}
+								style={{
+									width: 48,
+									height: 48,
+									borderRadius: 50,
+								}}
+							/>
+						) : (
+							<View
+								style={{
+									width: 48,
+									height: 48,
+									borderRadius: 50,
+									alignItems: 'center',
+									justifyContent: 'center',
+									backgroundColor: colors.accent,
+								}}
+							>
+								<Typo size={32} weight="Bold" color={colors.white}>
+									{author?.nickname ? author?.nickname.charAt(0).toUpperCase() : 'U'}
+								</Typo>
+							</View>
+						)}
+						<View>
+							<Typo size={18} color={colors.blackChange}>
+								{author?.nickname || 'Unknown Author'}
 							</Typo>
-						</Pressable>
-
-						<View
-							style={{
-								flexDirection: 'row',
-								alignItems: 'center',
-								gap: 6,
-								paddingVertical: 6,
-								paddingHorizontal: 8,
-								borderRadius: 5,
-								backgroundColor: colors.bgInput,
-							}}
-						>
-							<MyIcon name="eye-outline" size={24} color={colors.blackChange} />
-							<Typo size={16} color={colors.blackChange}>
-								{post.views || 0}
+							<Typo size={12} color={colors.grey}>
+								{new Date(post.createdAt).toLocaleDateString()}
 							</Typo>
 						</View>
+					</TouchableOpacity>
 
-						<Pressable
-							onPress={() => setIsCommentsModalVisible(true)}
-							style={{
-								flexDirection: 'row',
-								alignItems: 'center',
-								gap: 6,
-								paddingVertical: 6,
-								paddingHorizontal: 8,
-								borderRadius: 5,
-								backgroundColor: colors.bgInput,
-							}}
-						>
-							<MyIcon name="chat" size={24} color={colors.blackChange} />
-							<Typo size={16} color={colors.blackChange}>
-								{post.comments?.length || 0}
-							</Typo>
-						</Pressable>
+					{/* Title */}
+					<Typo size={26} weight="Bold" color={colors.blackChange} style={{ marginBottom: 20 }}>
+						{post.title}
+					</Typo>
+
+					{/* Media */}
+					<View
+						style={{
+							width: '100%',
+							height: MEDIA_HEIGHT,
+							overflow: 'hidden',
+							marginBottom: 20,
+							justifyContent: 'center',
+							alignItems: 'center',
+						}}
+					>
+						{mediaList.length > 1 ? (
+							<MediaCarousel media={mediaList} />
+						) : isSingleVideo ? (
+							<VideoView
+								player={player}
+								style={{ width: SCREEN_WIDTH, height: '100%' }}
+								nativeControls={true}
+							/>
+						) : singleMedia ? (
+							<Image
+								source={{ uri: singleMedia }}
+								style={{ width: SCREEN_WIDTH, height: '100%' }}
+								resizeMode="contain"
+							/>
+						) : null}
 					</View>
 
-					<Pressable onPress={() => savePost(post.id)}>
-						{isSaved ? (
-							<MyIcon name="bookmark-full" size={24} color={colors.blackChange} />
-						) : (
-							<MyIcon name="bookmark" size={24} color={colors.blackChange} />
-						)}
-					</Pressable>
+					{/* Description */}
+					<Markdown
+						style={{
+							body: {
+								color: colors.blackChange,
+								fontSize: 20,
+								lineHeight: 20,
+							},
+							paragraph: {
+								marginTop: 0,
+								marginBottom: 20,
+							},
+						}}
+					>
+						{post.text}
+					</Markdown>
+
+					{/* Poll or quiz */}
+					{post.quiz && post.quiz.question && post.quiz.answers && (
+						<Quiz quizData={post.quiz} user={user} postId={post.id} />
+					)}
+					{post.poll && <Poll pollData={post.poll} postId={post.id} user={user} />}
+
+					{/* Line */}
+					<View style={{ width: '100%', height: 1, backgroundColor: colors.grey, marginBottom: 20 }} />
+
+					{/* Footer */}
+					<View
+						style={{
+							flexDirection: 'row',
+							alignItems: 'center',
+							justifyContent: 'space-between',
+							marginBottom: 30,
+						}}
+					>
+						<View style={{ flexDirection: 'row', gap: 5 }}>
+							<Pressable
+								onPress={() => handleLike(post.id, () => setIsModalVisible(true))}
+								style={{
+									flexDirection: 'row',
+									alignItems: 'center',
+									gap: 6,
+									paddingVertical: 6,
+									paddingHorizontal: 8,
+									borderRadius: 5,
+									backgroundColor: colors.bgInput,
+								}}
+							>
+								{liked ? (
+									<MyIcon name="heart-full" size={24} color={colors.red} />
+								) : (
+									<MyIcon name="heart" size={24} color={colors.blackChange} />
+								)}
+								<Typo size={16} color={colors.blackChange}>
+									{likesCount}
+								</Typo>
+							</Pressable>
+
+							<View
+								style={{
+									flexDirection: 'row',
+									alignItems: 'center',
+									gap: 6,
+									paddingVertical: 6,
+									paddingHorizontal: 8,
+									borderRadius: 5,
+									backgroundColor: colors.bgInput,
+								}}
+							>
+								<MyIcon name="eye-outline" size={24} color={colors.blackChange} />
+								<Typo size={16} color={colors.blackChange}>
+									{post.views || 0}
+								</Typo>
+							</View>
+
+							<Pressable
+								onPress={() => setIsCommentsModalVisible(true)}
+								style={{
+									flexDirection: 'row',
+									alignItems: 'center',
+									gap: 6,
+									paddingVertical: 6,
+									paddingHorizontal: 8,
+									borderRadius: 5,
+									backgroundColor: colors.bgInput,
+								}}
+							>
+								<MyIcon name="chat" size={24} color={colors.blackChange} />
+								<Typo size={16} color={colors.blackChange}>
+									{post.comments?.length || 0}
+								</Typo>
+							</Pressable>
+						</View>
+
+						<Pressable onPress={() => savePost(post.id)}>
+							{isSaved ? (
+								<MyIcon name="bookmark-full" size={24} color={colors.blackChange} />
+							) : (
+								<MyIcon name="bookmark" size={24} color={colors.blackChange} />
+							)}
+						</Pressable>
+					</View>
 				</View>
+
+				{/* Popular posts */}
+				<PopularPosts />
 			</ScrollView>
 
 			<AuthRequiredModal visible={isModalVisible} onClose={() => setIsModalVisible(false)} />

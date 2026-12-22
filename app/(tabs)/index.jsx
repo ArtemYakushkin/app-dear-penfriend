@@ -6,8 +6,7 @@ import ToolBarMain from '../../components/ToolBarMain';
 import { usePostsStore } from '../../store/usePostsStore';
 
 const Home = () => {
-	const { init, filteredPosts, isLoading, viewMode, visibleCount, seeMore, search, sort, toggleViewMode } =
-		usePostsStore();
+	const { init, filteredPosts, isLoading, visibleCount, seeMore, search, sort } = usePostsStore();
 
 	useEffect(() => {
 		init();
@@ -23,7 +22,6 @@ const Home = () => {
 				<PostsList
 					posts={currentPosts}
 					isLoading={isLoading}
-					viewMode={viewMode}
 					onSeeMore={seeMore}
 					showSeeMore={visibleCount < filteredPosts.length}
 				/>

@@ -43,7 +43,6 @@ const Post = ({ post }) => {
 		<View
 			style={{
 				width: '100%',
-				height: 540,
 				paddingVertical: 20,
 				borderRadius: 30,
 				backgroundColor: colors.bgPost,
@@ -129,7 +128,7 @@ const Post = ({ post }) => {
 				<Typo size={16} color={colors.blackChange} numberOfLines={3} style={{ marginBottom: 10 }}>
 					{post.text}
 				</Typo>
-				<View style={{ alignItems: 'flex-end' }}>
+				<View style={{ alignItems: 'flex-end', marginBottom: 20 }}>
 					<Typo size={18} color={colors.accent}>
 						More
 					</Typo>

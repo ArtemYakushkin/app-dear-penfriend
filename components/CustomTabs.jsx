@@ -24,10 +24,10 @@ const CustomTabs = (props) => {
 				) : (
 					<MyIcon name="posts" size={28} color={iconColor} />
 				);
-			case 'about':
-				return <MyIcon name="about" size={28} color={iconColor} />;
 			case 'notification':
 				return <MyIcon name="notification" size={28} color={iconColor} />;
+			case 'about':
+				return <MyIcon name="about" size={28} color={iconColor} />;
 			case 'profile':
 				if (!user) {
 					return <MyIcon name="profile" size={28} color={iconColor} />;

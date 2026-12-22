@@ -17,7 +17,7 @@ const CommentsModal = ({ visible, onClose, postId, comments = [] }) => {
 			<ModalWrapper onClose={onClose}>
 				<KeyboardAvoidingView
 					behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-					keyboardVerticalOffset={Platform.OS === 'ios' ? 40 : 60}
+					keyboardVerticalOffset={Platform.OS === 'ios' ? 80 : 60}
 					style={{ flex: 1 }}
 				>
 					<ScrollView
