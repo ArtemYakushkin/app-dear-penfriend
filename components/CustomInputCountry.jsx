@@ -6,7 +6,7 @@ import { MyIcon } from './Icons';
 import ModalWrapper from './ModalWrapper';
 import Typo from './Typo';
 
-const CustomInputCountry = ({ value, countriesList, setCountry, errorMessage, placeholder }) => {
+const CustomInputCountry = ({ value, countriesList, setCountry, errorMessage, placeholder, style = {} }) => {
 	const { colors } = useTheme();
 	const [isFocused, setIsFocused] = useState(false);
 	const [modalVisible, setModalVisible] = useState(false);
@@ -52,16 +52,19 @@ const CustomInputCountry = ({ value, countriesList, setCountry, errorMessage, pl
 					Keyboard.dismiss();
 					setModalVisible(true);
 				}}
-				style={{
-					width: '100%',
-					height: 64,
-					borderRadius: 10,
-					borderWidth: 1,
-					justifyContent: 'center',
-					paddingHorizontal: 16,
-					backgroundColor: colors.bgInput,
-					borderColor: errorMessage ? colors.red : isFocused ? colors.accent : colors.bgInput,
-				}}
+				style={[
+					{
+						width: '100%',
+						height: 64,
+						borderRadius: 10,
+						borderWidth: 1,
+						justifyContent: 'center',
+						paddingHorizontal: 16,
+						backgroundColor: colors.bgInput,
+						borderColor: errorMessage ? colors.red : isFocused ? colors.accent : colors.bgInput,
+					},
+					style,
+				]}
 			>
 				<Animated.Text
 					style={{

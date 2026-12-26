@@ -4,6 +4,15 @@ import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/useAuthStore';
 import { MyIcon } from './Icons';
 
+const hexToRgba = (hex, alpha = 0.75) => {
+	if (!hex || !hex.startsWith('#')) return hex;
+	const clean = hex.replace('#', '');
+	const r = parseInt(clean.substring(0, 2), 16);
+	const g = parseInt(clean.substring(2, 4), 16);
+	const b = parseInt(clean.substring(4, 6), 16);
+	return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+};
+
 const CustomTabs = (props) => {
 	const { state, colors: propColors } = props;
 	const { user } = useAuthStore();

@@ -7,6 +7,7 @@ export default function TabLayout() {
 
 	return (
 		<Tabs
+			id="MainTabs"
 			key={isDark ? 'dark-tabs' : 'light-tabs'}
 			tabBar={(props) => <CustomTabs {...props} isDark={isDark} colors={colors} />}
 			screenOptions={{

@@ -51,7 +51,7 @@ const InfoBoard = ({ message, color, style = {} }) => {
 					paddingRight: 8,
 					paddingLeft: 6,
 					borderRadius: 10,
-					backgroundColor: colors.bgToolbar,
+					backgroundColor: colors.bgHover,
 					borderLeftWidth: 7,
 					borderLeftColor: activeColor,
 					flexDirection: 'row',

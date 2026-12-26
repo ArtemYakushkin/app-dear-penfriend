@@ -126,7 +126,7 @@ const HowItWorks = () => {
 						marginBottom: 40,
 					}}
 				>
-					<Typo size={16} color={colors.blackChange}>
+					<Typo size={16} color={colors.white}>
 						Get support from others, grow your confidence, enjoy learning and making friends.
 					</Typo>
 					<View

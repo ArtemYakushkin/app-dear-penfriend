@@ -1,3 +1,6 @@
+declare module '*.ttf';
+declare module '*.otf';
+declare module '*.woff2';
 declare module '*.png';
 declare module '*.jpg';
 declare module '*.jpeg';

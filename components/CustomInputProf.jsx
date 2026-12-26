@@ -5,7 +5,7 @@ import Header from './Header';
 import ModalWrapper from './ModalWrapper';
 import Typo from './Typo';
 
-const CustomInputProf = ({ selectedProfession, professions, onSelect, errorMessage, placeholder }) => {
+const CustomInputProf = ({ selectedProfession, professions, onSelect, errorMessage, placeholder, style = {} }) => {
 	const { colors } = useTheme();
 	const [modalVisible, setModalVisible] = useState(false);
 	const [isFocused, setIsFocused] = useState(false);
@@ -37,7 +37,7 @@ const CustomInputProf = ({ selectedProfession, professions, onSelect, errorMessa
 		outputRange: [20, 12],
 	});
 
-	const labelColor = errorMessage ? colors.red : selectedProfession ? colors.grey : colors.black;
+	const labelColor = errorMessage ? colors.red : isFocused ? colors.grey : colors.black;
 
 	return (
 		<View style={{ position: 'relative', width: '100%', gap: 6 }}>
@@ -47,16 +47,19 @@ const CustomInputProf = ({ selectedProfession, professions, onSelect, errorMessa
 					Keyboard.dismiss();
 					setModalVisible(true);
 				}}
-				style={{
-					width: '100%',
-					height: 64,
-					borderRadius: 10,
-					borderWidth: 1,
-					justifyContent: 'center',
-					paddingHorizontal: 16,
-					backgroundColor: colors.bgInput,
-					borderColor: errorMessage ? colors.red : isFocused ? colors.accent : colors.bgInput,
-				}}
+				style={[
+					{
+						width: '100%',
+						height: 64,
+						borderRadius: 10,
+						borderWidth: 1,
+						justifyContent: 'center',
+						paddingHorizontal: 16,
+						backgroundColor: colors.bgInput,
+						borderColor: errorMessage ? colors.red : isFocused ? colors.accent : colors.bgInput,
+					},
+					style,
+				]}
 			>
 				<Animated.Text
 					style={{

@@ -22,6 +22,7 @@ export const darkColors = {
 	bgSection: '#ffffff06',
 	bgHowSection: '#fbfbfb5e',
 	bgWhite: '#4242421a',
+	bgProfile: '#094ebe4d',
 };
 
 export const lightColors = {
@@ -36,7 +37,7 @@ export const lightColors = {
 	black: '#191919',
 	grey: '#adacac',
 	blackChange: '#252425',
-	bgTabBar: '#e5e9e8',
+	bgTabBar: '#ffffff',
 	bgInput: '#eff2f9',
 	bgModal: '#ffffff',
 	bgHover: '#eff2f980',
@@ -48,6 +49,7 @@ export const lightColors = {
 	bgSection: '#eff2f9',
 	bgHowSection: '#fbfbfb',
 	bgWhite: '#ffffff',
+	bgProfile: '#ffffff',
 };
 
 // Для обратной совместимости по умолчанию берем темную
